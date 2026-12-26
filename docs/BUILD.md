@@ -1,6 +1,6 @@
 # Building
 
-Linux on x86-64 (used: Debian 13 in WSL2), about 15 GB free on a Linux file system. No root, no phone.
+Linux on x86-64 (we used Debian 13 in WSL2), about 15 GB free on a Linux file system. No root, no phone.
 
 ## Inputs
 | What | Exactly | Where |
@@ -14,7 +14,7 @@ Linux on x86-64 (used: Debian 13 in WSL2), about 15 GB free on a Linux file syst
 All hashes are in `inputs.sh` and are checked. Another GSI build will stop at one of the checks; that is intended.
 
 ## Tools
-| Tool | Version used |
+| Tool | Version we used |
 |---|---|
 | Android SDK build-tools | 35.0.1 |
 | Android SDK platform | android-35, revision 2 |

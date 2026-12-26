@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- This phone's fingerprint sensor came with a replacement screen and reports CALIBRATION_ERROR, on One UI too.
-     Delete this file once a sensor that matches the calibration data is fitted. -->
+<!-- Our phone's fingerprint sensor came with a replacement screen and reports CALIBRATION_ERROR, on One UI too.
+     A phone with a healthy sensor should not have this file: see README. -->
 <permissions>
     <unavailable-feature name="android.hardware.fingerprint" />
 </permissions>

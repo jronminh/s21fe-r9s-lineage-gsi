@@ -39,7 +39,8 @@ join(){ cp "$T$SEL/$1" "$N/$1"; [ -z "$(tail -c1 "$N/$1")" ] || echo >> "$N/$1";
 join system_ext_sepolicy.cil sepolicy.cil; join system_ext_file_contexts file_contexts; join system_ext_service_contexts service_contexts
 
 step "5 small files"
-new /system/etc/init/device-r9s-simslots.rc "$S/etc/device-r9s-simslots.rc"; new /system/etc/permissions/device-r9s-no-fingerprint.xml "$S/etc/device-r9s-no-fingerprint.xml"
+new /system/etc/init/device-r9s-simslots.rc "$S/etc/device-r9s-simslots.rc"
+new /system/etc/permissions/device-r9s-no-fingerprint.xml "$S/etc/device-r9s-no-fingerprint.xml"
 new /system/product/etc/displayconfig DIR 755; new /system/product/etc/displayconfig/display_id_4633128672291735937.xml "$S/etc/display_id_4633128672291735937.xml"
 new /system/etc/permissions/privapp-permissions-me.phh.ims.xml "$S/etc/privapp-permissions-me.phh.ims.xml"
 

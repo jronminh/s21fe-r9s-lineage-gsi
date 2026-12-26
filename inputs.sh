@@ -1,0 +1,15 @@
+# Exact inputs. Sourced by the build scripts. Nothing here is downloaded by build.sh.
+GSI_NAME=LineageOS-22.2-20260105-VANILLA-EXT4-GSI
+GSI_7Z_SHA256=024c216b348dd39c26164aaaabdcd2e3bb88abc97b5595fb46034d0aadc449f0
+GSI_IMG_SHA256=ad4d00d5b865c35964033c7ac8aafe74c67a1921b7fcd3f9491df643ac17fd8f
+
+FLOSS_REPO=https://github.com/CE1CECL/krazey-floss-ims
+FLOSS_COMMIT=bfe45c9f6fa68655c12279924a820e0366922b52
+
+MAVEN=https://repo1.maven.org/maven2/org/jetbrains/kotlinx
+COROUTINES_CORE=kotlinx-coroutines-core-jvm-1.6.4.jar
+COROUTINES_CORE_SHA256=c24c8bb27bb320c4a93871501a7e5e0c61607638907b197aef675513d4c820be
+COROUTINES_ANDROID=kotlinx-coroutines-android-1.6.4.jar
+COROUTINES_ANDROID_SHA256=3fdc0eed5bc4b83ee9622774520a2db25470370eacd1581cac1e37704f095b00
+KOTLIN_ZIP=kotlin-compiler-1.9.25.zip
+KOTLIN_ZIP_SHA256=6ab72d6144e71cbbc380b770c2ad380972548c63ab6ed4c79f11c88f2967332e

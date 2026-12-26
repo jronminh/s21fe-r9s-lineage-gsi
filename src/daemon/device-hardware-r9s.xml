@@ -1,0 +1,22 @@
+<manifest version="1.0" type="framework">
+    <hal format="aidl">
+        <name>vendor.lineage.health</name>
+        <version>2</version>
+        <fqname>IChargingControl/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.lineage.livedisplay</name>
+        <version>1</version>
+        <fqname>IDisplayModes/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.lineage.touch</name>
+        <version>1</version>
+        <fqname>IGloveMode/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.lineage.powershare</name>
+        <version>1</version>
+        <fqname>IPowerShare/default</fqname>
+    </hal>
+</manifest>

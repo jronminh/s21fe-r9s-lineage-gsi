@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SM-G990E (r9s) panel. Needs persist.sys.samsung.full_brightness=true: brightness 1.0 is then panel level 486, 800 nit.
+     Level 255 (420 nit) is the top of the slider. Above it only in bright sun, with automatic brightness, for 5 of 30 minutes.
+     Heat, by the thermal HAL's SKIN status: moderate (about 40 C) ends the sunlight boost; severe (42), critical and emergency
+     dim to 204, 140 and 100 of 255, close to One UI's table for this model. -->
+<displayConfiguration>
+    <screenBrightnessMap>
+        <point><value>0.00000</value><nits>2</nits></point>
+        <point><value>0.00206</value><nits>2.311</nits></point>
+        <point><value>0.00412</value><nits>2.766</nits></point>
+        <point><value>0.00617</value><nits>3.297</nits></point>
+        <point><value>0.00823</value><nits>3.885</nits></point>
+        <point><value>0.01029</value><nits>4.52</nits></point>
+        <point><value>0.01235</value><nits>5.194</nits></point>
+        <point><value>0.01440</value><nits>5.902</nits></point>
+        <point><value>0.01646</value><nits>6.642</nits></point>
+        <point><value>0.01852</value><nits>7.41</nits></point>
+        <point><value>0.02058</value><nits>8.204</nits></point>
+        <point><value>0.03086</value><nits>12.51</nits></point>
+        <point><value>0.04115</value><nits>17.276</nits></point>
+        <point><value>0.05144</value><nits>22.417</nits></point>
+        <point><value>0.06173</value><nits>27.878</nits></point>
+        <point><value>0.07202</value><nits>33.62</nits></point>
+        <point><value>0.08230</value><nits>39.614</nits></point>
+        <point><value>0.09259</value><nits>45.838</nits></point>
+        <point><value>0.10288</value><nits>52.273</nits></point>
+        <point><value>0.11317</value><nits>58.904</nits></point>
+        <point><value>0.12346</value><nits>65.719</nits></point>
+        <point><value>0.15432</value><nits>87.164</nits></point>
+        <point><value>0.18519</value><nits>109.942</nits></point>
+        <point><value>0.21605</value><nits>133.893</nits></point>
+        <point><value>0.24691</value><nits>158.895</nits></point>
+        <point><value>0.27778</value><nits>184.855</nits></point>
+        <point><value>0.30864</value><nits>211.697</nits></point>
+        <point><value>0.33951</value><nits>239.358</nits></point>
+        <point><value>0.37037</value><nits>267.784</nits></point>
+        <point><value>0.40123</value><nits>296.93</nits></point>
+        <point><value>0.43210</value><nits>326.757</nits></point>
+        <point><value>0.46296</value><nits>357.231</nits></point>
+        <point><value>0.49383</value><nits>388.321</nits></point>
+        <point><value>0.52469</value><nits>420</nits></point>
+        <point><value>0.56584</value><nits>458</nits></point>
+        <point><value>0.62757</value><nits>506</nits></point>
+        <point><value>0.68930</value><nits>555</nits></point>
+        <point><value>0.75103</value><nits>604</nits></point>
+        <point><value>0.81276</value><nits>654</nits></point>
+        <point><value>0.87449</value><nits>702</nits></point>
+        <point><value>0.93621</value><nits>751</nits></point>
+        <point><value>1.00000</value><nits>800</nits></point>
+    </screenBrightnessMap>
+    <screenBrightnessDefault>0.2099</screenBrightnessDefault>
+    <highBrightnessMode enabled="true">
+        <transitionPoint>0.52469</transitionPoint>
+        <minimumLux>10000</minimumLux>
+        <timing><timeWindowSecs>1800</timeWindowSecs><timeMaxSecs>300</timeMaxSecs><timeMinSecs>60</timeMinSecs></timing>
+        <allowInLowPowerMode>false</allowInLowPowerMode>
+    </highBrightnessMode>
+    <thermalThrottling>
+        <brightnessThrottlingMap>
+            <brightnessThrottlingPoint><thermalStatus>moderate</thermalStatus><brightness>0.5247</brightness></brightnessThrottlingPoint>
+            <brightnessThrottlingPoint><thermalStatus>severe</thermalStatus><brightness>0.4198</brightness></brightnessThrottlingPoint>
+            <brightnessThrottlingPoint><thermalStatus>critical</thermalStatus><brightness>0.2881</brightness></brightnessThrottlingPoint>
+            <brightnessThrottlingPoint><thermalStatus>emergency</thermalStatus><brightness>0.2058</brightness></brightnessThrottlingPoint>
+        </brightnessThrottlingMap>
+    </thermalThrottling>
+</displayConfiguration>

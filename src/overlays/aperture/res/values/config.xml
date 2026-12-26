@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SM-G990E: 0 main, 2 ultrawide, 52 tele, 1 front. Logical ids 20, 21, 23 are already skipped by the app. -->
+    <bool name="config_enableAuxCameras">true</bool>
+    <string-array name="config_ignoredAuxCameraIds">
+        <item>3</item>
+        <item>56</item>
+        <item>58</item>
+    </string-array>
+</resources>

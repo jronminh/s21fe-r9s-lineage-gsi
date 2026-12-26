@@ -1,0 +1,4 @@
+<resources>
+    <!-- always-on display: use the panel's low power mode instead of a normal, dim screen -->
+    <bool name="doze_display_state_supported">true</bool>
+</resources>

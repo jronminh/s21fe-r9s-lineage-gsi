@@ -1,0 +1,10 @@
+on post-fs-data
+    mkdir /data/misc/device-hardware-r9s 0700 root system
+
+# root owns the battery nodes under LineageOS; media_rw, radio and log own the others. No capabilities are kept.
+service device-hardware-r9s /system/bin/device-hardware-r9s
+    class hal
+    user root
+    group system media_rw radio log
+    capabilities
+    task_profiles ServiceCapacityLow

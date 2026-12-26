@@ -1,0 +1,17 @@
+# never commit any of these
+*.img
+*.7z
+*.zip
+*.apk
+*.jar
+*.pk8
+*.pem
+*.p12
+*.sha256
+*.log
+__pycache__/
+keys/
+out/
+# the public demo key
+!demo-key/platform.pk8
+!demo-key/platform.x509.pem

@@ -1,0 +1,4 @@
+<resources>
+    <!-- Battery information page: show the cycle count, which the patched Settings reads from the kernel -->
+    <bool name="config_show_battery_cycle_count">true</bool>
+</resources>

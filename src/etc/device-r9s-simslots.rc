@@ -1,0 +1,3 @@
+# r9s: One UI sets this (measured: 2); rild reads it
+on early-init
+    setprop ro.multisim.simslotcount 2

@@ -1,0 +1,2 @@
+/system/bin/device-hardware-r9s	u:object_r:device_hardware_r9s_exec:s0
+/data/misc/device-hardware-r9s(/.*)?	u:object_r:device_hardware_r9s_data_file:s0

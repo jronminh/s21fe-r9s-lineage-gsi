@@ -1,0 +1,69 @@
+diff --git a/app/src/main/java/me/phh/ims/PhhImsBroadcastReceiver.kt b/app/src/main/java/me/phh/ims/PhhImsBroadcastReceiver.kt
+index 07d3a11..eae3d52 100755
+--- a/app/src/main/java/me/phh/ims/PhhImsBroadcastReceiver.kt
++++ b/app/src/main/java/me/phh/ims/PhhImsBroadcastReceiver.kt
+@@ -36,21 +36,31 @@ class PhhImsBroadcastReceiver : BroadcastReceiver() {
+         // Re-arm alarm.
+         imsService.armPeriodicRegisterAlarm()
+ 
++        // r9s: the alarm wakes the phone only until onReceive returns; keep it awake until the REGISTER is through, or it may sleep in the middle.
++        val awake =
++            ctxt.getSystemService(android.os.PowerManager::class.java)
++                .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "PhhIms:periodic-register")
++        awake.acquire(60_000L)
++
+         CoroutineScope(Dispatchers.IO).launch {
+-            val sipHandlers = imsService.getActiveSipHandlers()
++            try {
++                val sipHandlers = imsService.getActiveSipHandlers()
+ 
+-            if (sipHandlers.isEmpty()) {
+-                Rlog.d(TAG, "Periodic REGISTER skipped: no active SipHandler")
+-                return@launch
+-            }
++                if (sipHandlers.isEmpty()) {
++                    Rlog.d(TAG, "Periodic REGISTER skipped: no active SipHandler")
++                    return@launch
++                }
+ 
+-            sipHandlers.forEach { sipHandler ->
+-                try {
+-                    sipHandler.register()
+-                } catch (e: IOException) {
+-                    Rlog.w(TAG, "Periodic REGISTER failed; requesting controlled reconnect", e)
+-                    sipHandler.recoverAfterPeriodicRegisterFailure(e)
++                sipHandlers.forEach { sipHandler ->
++                    try {
++                        sipHandler.register()
++                    } catch (e: IOException) {
++                        Rlog.w(TAG, "Periodic REGISTER failed; requesting controlled reconnect", e)
++                        sipHandler.recoverAfterPeriodicRegisterFailure(e)
++                    }
+                 }
++            } finally {
++                if (awake.isHeld) awake.release()
+             }
+         }
+     }
+diff --git a/app/src/main/java/me/phh/sip/SipCarrierSettings.kt b/app/src/main/java/me/phh/sip/SipCarrierSettings.kt
+index 44292c4..8ac4cf5 100755
+--- a/app/src/main/java/me/phh/sip/SipCarrierSettings.kt
++++ b/app/src/main/java/me/phh/sip/SipCarrierSettings.kt
+@@ -270,7 +270,7 @@ data class SipCarrierPolicy(
+     val ipVersionPolicy: SipIpVersionPolicy = SipIpVersionPolicy.ANY,
+     val ipsecSupported: Boolean = true,
+     val udpResponseFlowPolicy: SipUdpResponseFlowPolicy =
+-        SipUdpResponseFlowPolicy.SERVER,
++        SipUdpResponseFlowPolicy.PROTECTED_CLIENT, // r9s: SERVER made Viettel repeat every incoming SMS
+     val preconditionPolicy: SipPreconditionPolicy = SipPreconditionPolicy(),
+     val roamingSupported: Boolean = true,
+     val supportedNetworks: Set<String> = emptySet(),
+@@ -283,7 +283,7 @@ data class SipCarrierPolicy(
+     val forceCsfbDialStrings: Set<String> = emptySet(),
+     val plainTelShortCodes: Set<String> = emptySet(),
+     val plainTelAllLocalShortCodes: Boolean = false,
+-    val outgoingPaniPolicy: OutgoingPaniPolicy = OutgoingPaniPolicy.NONE,
++    val outgoingPaniPolicy: OutgoingPaniPolicy = OutgoingPaniPolicy.LTE_CELL_IDENTITY, // r9s: default for every carrier
+     val outgoingVisitedNetworkPolicy: OutgoingVisitedNetworkPolicy =
+         OutgoingVisitedNetworkPolicy.NONE,
+     val outgoingInviteShape: OutgoingInviteShape = OutgoingInviteShape.DEFAULT,

@@ -1,51 +1,53 @@
 # LineageOS 22.2 GSI for the Galaxy S21 FE SM-G990E (r9s, Exynos 2100)
 
-We took a prebuilt LineageOS 22.2 GSI (Android 15) and worked out what it needs to be usable on our Galaxy S21 FE: calls over LTE, and support for this
-phone's hardware. Samsung's vendor partition stays as it is. This repository is our report and the build scripts. **It is an experiment, published as it is**, not a ROM we maintain.
+Build scripts that turn a prebuilt LineageOS 22.2 GSI (Android 15) into an image for the SM-G990E, with calls over LTE and support for device-specific hardware.
+The Samsung vendor partition is not modified.
 
-We publish no image, no APK and no Samsung file. With the inputs listed in [docs/BUILD.md](docs/BUILD.md) you can build the same thing yourself.
+Experimental, provided as is, not maintained as a ROM. No image, APK or Samsung file is included. Build inputs: [docs/BUILD.md](docs/BUILD.md).
 
-## Where we are, 2026-12-26
-- We worked in many small steps, from image A to A9.1, and tested only through DSU (Android's way to try a system without installing it), with One UI still installed.
-- **We have never flashed it for real.** [docs/INSTALL.md](docs/INSTALL.md) says what we know about that and what we do not.
-- We then rewrote all steps as the single build in this repository. We built it from the original archive with a new key and compared it with A9.1 file by file:
-  the same 7652 files with the same modes, owners and labels. The differences are the signatures, SDK version stamps, one unused class in Floss IMS, and SELinux rules for
-  two Samsung programs that are no longer in the image.
-- **That build started on our phone through DSU**: 146 s from restart to ready, no crash or hang in the log, SELinux enforcing, all four hardware services and six overlays
-  present, LTE signal shown, and Android reports calls over LTE as enabled (Viettel). It was one start, watched for a few minutes.
-  We did not repeat calls and SMS on it; the table says on which earlier image we saw each thing work.
+## Status, 2026-12-26
+- Tested only through DSU, with One UI still installed. **Never flashed to the device.** See [docs/INSTALL.md](docs/INSTALL.md).
+- Development went through a series of test images, A to A9.1. This repository reproduces the result in a single build.
+- File comparison of the single build with A9.1: same 7652 files, modes, owners and labels. Differences: signatures, SDK version stamps, one unused class in Floss IMS,
+  and SELinux rules for two Samsung programs no longer in the image.
+- Boot test of the single build: one DSU boot, observed for a few minutes. 146 s from restart to ready, no crash or hang in the log, SELinux enforcing,
+  all four hardware services and six overlays present, LTE signal shown, calls over LTE reported as enabled (Viettel).
+- Calls and SMS were not retested on the single build. The table below lists the image each function was tested on.
 
-| What we saw working | On image |
+## What works
+| Function | Tested on image |
 |---|---|
-| Calls and SMS both ways over LTE, with the open-source app Floss IMS. Viettel (Vietnam) only | A9v, app installed by hand |
+| Calls and SMS over LTE, both directions, through Floss IMS (open source). Viettel (Vietnam) only | A9v, app installed manually |
 | Mobile data over LTE | A8 |
 | Charge limit, slower charging when warm, colour modes, battery health page | A5 to A8 |
 | Always-on display, extra brightness in sunlight (544 nit measured) | A8 |
 | Double tap to wake, reverse wireless charging, glove mode | A6 to A8 |
 
-| What does not work, or what we have not tested | |
+## Known issues
+| Function | State |
 |---|---|
-| Fingerprint | Switched off in this build, see below |
-| Emergency calls | **Not tested. Do not rely on this phone for them** |
-| EVS codec, Wi-Fi calling, video calls | Not there |
-| Other carriers | Untested defaults |
+| Emergency calls | **Not tested. Must not be relied on** |
+| Fingerprint | Disabled in this build, see below |
+| EVS codec, Wi-Fi calling, video calls | Not available |
+| Carriers other than Viettel | Default settings, not tested |
 | Bluetooth headset, USB-C video, hotspot | Not tested |
 
-## Fingerprint: off because our sensor is broken
-Our phone has a hardware fault: its fingerprint sensor came with a replacement screen and fails calibration, on One UI too. So we left fingerprint out.
-That says nothing about other phones. If yours is healthy, delete the line with `device-r9s-no-fingerprint.xml` from `build.sh` before building.
-We cannot test whether fingerprint then works on this system. If you try it, tell us.
+Minor issues: [docs/CHANGES.md](docs/CHANGES.md#known-issues).
+
+### Fingerprint
+Disabled because of a hardware fault on the test device: the sensor on its replacement screen fails calibration, on One UI as well. Function with a healthy sensor is unknown.
+To enable it, delete the line with `device-r9s-no-fingerprint.xml` from `build.sh` before building.
 
 ## Signing key
-`build.sh` makes you a platform key of your own. Keep it private, and use the same one for later builds.
+`build.sh` generates a new platform key on the first run. The key must stay private and be reused for later builds.
 
-`demo-key/` holds the key of our own test build. We made it **public on purpose**, for experiments only. Anyone can sign an app with it that runs with system rights
-on a phone built with it. Do not use it on a phone that holds anything you care about.
+`demo-key/` contains the key of the test build, **published intentionally**, for experiments only. Any app signed with it can run with system rights on a device whose
+image was built with it. Not suitable for a device holding important data.
 
-## More
-- [docs/BUILD.md](docs/BUILD.md): inputs, tools, building
-- [docs/CHANGES.md](docs/CHANGES.md): every change we made to the GSI and why
-- [docs/INSTALL.md](docs/INSTALL.md): trying it through DSU, the risks of a real flash, the way back
+## Documentation
+- [docs/BUILD.md](docs/BUILD.md): inputs, tools, build steps
+- [docs/CHANGES.md](docs/CHANGES.md): changes to the GSI and reasons
+- [docs/INSTALL.md](docs/INSTALL.md): DSU, flashing risks, recovery
 - [NOTICE.md](NOTICE.md): origins. Licence: GPL-2.0
 
-We are not affiliated with Samsung, LineageOS, TrebleDroid or any carrier.
+Not affiliated with Samsung, LineageOS, TrebleDroid or any carrier.

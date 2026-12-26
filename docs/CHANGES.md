@@ -1,33 +1,33 @@
-# What we change in the GSI, and why
+# Changes to the GSI
 
-| Change | Why |
+| Change | Reason |
 |---|---|
-| AVB footer dropped, file system grown to 2716 MiB | Room for our files. Needs vbmeta flags 3 (verification off) on a real flash |
+| AVB footer dropped, file system grown to 2716 MiB | Space for added files. A real flash requires vbmeta flags 3 (verification off) |
 | `/system/bin/rw-system.sh`: stray `done` | It ended the script about 400 lines early, so none of the later Samsung setup ran |
 | same: codec seccomp policy | Samsung's software codec service was killed at start, which could hang the boot (TrebleDroid's fix) |
-| same: `length=` in the phone's fstab | vold passed it on as a size and /data could not be formatted. A corrected copy is mounted over it; /vendor is not written |
-| all apps with the platform key signed again | Our helper app and Floss IMS run as the system user and must carry the platform key of the image |
-| `TeleService.apk`: 4 hwbinder threads | With one thread, the phone process and the radio service could wait for each other for ever |
-| same: `SignalPoll` | The modem service sends LineageOS no signal updates, so the icon froze. Asks every 15 s while the screen is on |
-| `PhhIms.apk`, its permission list, two overlays | Calls and SMS over LTE. See `floss-ims/r9s.patch` for our three changes |
+| same: `length=` in the device fstab | vold passed it on as a size and /data could not be formatted. A corrected copy is mounted over it; /vendor is not written |
+| all apps with the platform key signed again | The helper app and Floss IMS run as the system user and must carry the platform key of the image |
+| `TeleService.apk`: 4 hwbinder threads | With one thread, the phone process and the radio service could deadlock |
+| same: `SignalPoll` | The modem service sends LineageOS no signal updates, so the icon froze. `SignalPoll` requests the signal every 15 s while the screen is on |
+| `PhhIms.apk`, its permission list, two overlays | Calls and SMS over LTE. The three changes to Floss IMS are in `floss-ims/r9s.patch` |
 | `apns-conf.xml` | An `ims` entry for Viettel |
-| `device-hardware-r9s` with its SELinux rules | Links LineageOS's own settings to Samsung's kernel nodes: charge limit, colour mode, glove mode, reverse charging. Also slower charging when warm, and the battery's age |
+| `device-hardware-r9s` with its SELinux rules | Links the LineageOS settings to Samsung's kernel nodes: charge limit, colour mode, glove mode, reverse charging. Also slower charging when warm, and the battery's age |
 | `DeviceHardware.apk` | Double tap to wake and the reverse charging switch. No process stays running |
 | `Settings.apk` | Battery information page reads cycle count and capacity from the kernel |
 | overlays, `displayconfig` | Brightness curve, cutout, corners, always-on display, sunlight mode, cameras |
 | `build.prop` files | Hidden cameras, Bluetooth call setting, full brightness range, mobile data on by default, adb asks for permission |
 | `device-r9s-simslots.rc` | The radio service reads this property; One UI sets it |
-| `device-r9s-no-fingerprint.xml` | Only because our phone's sensor is broken, see README |
-| Treble app, two apps and about 440 overlays for other phones removed | Their useful parts for this phone moved into the parts above |
+| `device-r9s-no-fingerprint.xml` | Sensor fault on the test device, see [README](../README.md#fingerprint) |
+| Treble app, two apps and about 440 overlays for other phones removed | Parts relevant to this device are merged into the changes above |
 
-## What we learned on the way
-- Do not mount overlayfs over a system folder on this kernel: it locked up a CPU at once. Bind mounts work.
-- All builds from the same GSI have the same fingerprint, so Android keeps parsed packages from an older build while files look old. Hence real file dates.
+## Technical notes
+- Mounting overlayfs over a system folder locks up a CPU immediately on this kernel. Bind mounts work.
+- All builds from the same GSI have the same fingerprint, so Android keeps parsed packages from an older build while files look old. Files therefore get the build date.
 - Leaving out P-Access-Network-Info made Viettel treat calls as outside the home area; answering SMS on the wrong flow made it send each one four times. Both are in the patch.
 
-## Still rough
-- Fingerprint is off for everybody by default, although only our phone's sensor is broken.
+## Known issues
+- Fingerprint is disabled by default, although the sensor fault affects only the test device.
 - Colour mode names are English only.
 - The battery's cycle count starts from One UI's value in EFS (read only) and is lost when /data is erased.
-- Charging with the phone switched off ignores the charge limit.
-- `src/etc/display_id_4633128672291735937.xml` was made by a script from our measurements, which are not in this repository.
+- The charge limit has no effect while the device is powered off.
+- `src/etc/display_id_4633128672291735937.xml` was generated by a script from measurements that are not in this repository.

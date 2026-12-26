@@ -1,22 +1,30 @@
-# Trying it, and what a real flash would mean
+# Installation
 
-Only for SM-G990E. Other S21 FE models are different phones. You can lose all data or the phone. Needs an unlocked bootloader and root.
+For SM-G990E only; other S21 FE models have different hardware. Requires an unlocked bootloader and root. Risk of total data loss or an unusable device.
 
-## DSU: the only way we tested
-The image and its data live in files inside One UI's /data. With the one-shot flag any restart returns to One UI. As root in One UI:
+## DSU (tested)
+The image and its data are stored as files in the /data partition of One UI. With the one-shot flag, any restart returns to One UI.
+The sha256 of the image should be verified on the device before installation. Commands, as root in One UI:
 ```bash
 cat r9s.img | gsi_tool install --gsi-size $(stat -c %s r9s.img) --userdata-size 8589934592 --wipe --no-reboot
 gsi_tool enable -s      # one boot only
 reboot
 ```
-`gsi_tool wipe` removes it. Compare the image's sha256 on the phone first. adb asks for permission on the phone's screen; until you allow it, the computer cannot see the test system.
+Removal: `gsi_tool wipe`.
 
-## Real flash: we have never done it
-What we know comes from reading and measuring, not from doing it:
-- The image fits the start of the logical partition `system`. Nothing else has to be written.
-- vbmeta must have flags 3. A stock vbmeta will not boot this image.
-- /data uses metadata encryption. After erasing it, this system must set that up by itself on its first boot. DSU never takes that path, so this is the biggest unknown.
+adb requires confirmation on the device screen; until then the test system is not accessible from a computer.
 
-Before anything: have the full stock firmware for your exact model at the same or a newer bootloader revision, know how to enter download mode and recovery with the keys,
-and copy your EFS. Never relock the bootloader, never write EFS, modem or persist.
-The way back is that full firmware in download mode; it erases the phone.
+## Real flash (never tested)
+The following is based on reading and measurement only:
+- The image fits the start of the logical partition `system`. No other partition needs to be written.
+- vbmeta must have flags 3. The image does not boot with a stock vbmeta.
+- /data uses metadata encryption. After /data is erased, the system must set up encryption on first boot. DSU never takes this path; this is the largest unknown.
+
+Prerequisites:
+- Full stock firmware for the exact model, at the same or a newer bootloader revision
+- Known key combinations for download mode and recovery
+- A backup of EFS
+
+The bootloader must never be relocked. EFS, modem and persist must never be written.
+
+Recovery: flash the full stock firmware in download mode. This erases the device.
